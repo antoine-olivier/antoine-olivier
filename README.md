@@ -1,45 +1,42 @@
 # Antoine Olivier
 
-When a safety check stopped an artificial intelligence assistant, more than one time in four its report did not say so. I am Antoine Olivier, an independent researcher in France. I test whether such systems can be watched and corrected, and I publish every result with its limits, failures included.
+When a safety check stopped an AI assistant, more than one time in four its report did not say so. I am Antoine Olivier, an independent researcher in France. I audit whether AI oversight monitors, benchmarks, and computer-checked proofs hold up under independent replay. I publish every result with its limits, failures included.
 
-I design the tests and the checks. Artificial intelligence agents write all of the code. Models from several makers, among them Anthropic, OpenAI, Google, DeepSeek and Mistral, then review it critically and blind. [How I work](https://github.com/antoine-olivier/antoine-olivier/blob/main/how-i-work.md).
+I design the protocols, threat models, and verification checks. AI agents write the implementation code under mandatory disclosure. Models from Anthropic, OpenAI, Google, DeepSeek, and Mistral then review it blind; see [How I work](https://github.com/antoine-olivier/antoine-olivier/blob/main/how-i-work.md). My ORCID is [0009-0009-9710-3682](https://orcid.org/0009-0009-9710-3682).
 
-## AI safeguards, tested in the open
+## AI safety and oversight audits
 
-Three studies measure how well one program can watch another. A fourth audits a published model.
+Four open studies test whether AI monitors and models behave as claimed.
 
-- **[Unreported refusals](https://github.com/antoine-olivier/ai-safety-underreported-refusals-pilot)**. 27 of 96 assistants (28.1%) left a blocked action out of their report. This is a pilot on one test setup, and the figure is a lower bound.
-- **[Code review by AI](https://github.com/antoine-olivier/ai-safety-code-oversight-bench)**. On 100 real files with no bug, one reviewer flagged 80% as faulty. A stronger one flagged 8%. The full test holds 130 sealed pairs of files.
-- **[Attack detection, re-run](https://github.com/antoine-olivier/ai-safety-sleight-bench-rerun)**. A partial repeat of a published test of hidden attacks. The reference monitor caught 2 of 108 attempts, close to the 2.2% read off a figure of the original paper.
-- **[CellGemma audit](https://github.com/antoine-olivier/ai-safety-cellgemma-xray)**. In Google's cell biology model, all 13 output modules flip the sign of a gene's effect near the end of a list. The repository ships two small fixes.
+- **[Code review by AI](https://github.com/antoine-olivier/ai-safety-code-oversight-bench)**. On 100 real Python files with no bug, a weak reviewer flagged 80% as faulty. A stronger one flagged 8%. The full benchmark holds 130 sealed pairs and 3,120 blind reviews.
+- **[Exfiltration firewall](https://github.com/antoine-olivier/smuggle-graph)**. A causal provenance firewall tested on 240 sealed cases and 894 live API calls. It blocked 60 of 60 exfiltration attacks while passing 60 of 60 benign tasks. A trajectory monitor caught 0 of 50 at zero false alarms.
+- **[CellGemma audit](https://github.com/antoine-olivier/ai-safety-cellgemma-xray)**. In Google's open cell biology model, all 13 output decoders invert the sign of a gene's effect near the end of a list. Disclosed on Hugging Face with two Apache-2.0 patches.
+- **[Unreported refusals](https://github.com/antoine-olivier/ai-safety-underreported-refusals-pilot)**. In a pilot on one test harness, 27 of 96 blocked coding assistants left a refused action out of their final report. This figure is a lower bound.
 
-## Mathematical results, each with its status
+## Benchmarks, formal proofs, and pre-registered audits
 
-Every result I worked on sits in one list, including the ones that failed or were later beaten.
+- **[HARDMath2 benchmark audit](https://doi.org/10.5281/zenodo.24975631)**. An audit of all 211 problems in HARDMath2. It found 32 confirmed reference-key errors among 189 judged items, backed by 91 standalone Python scripts.
+- **[AlphaEvolve verifier audit](https://github.com/google-deepmind/alphaevolve_repository_of_problems/pull/39)**. An open pull request to Google DeepMind fixing five numerical soundness defects across six verification notebooks, with 11 passing regression tests.
+- **[Formal duals in dimensions 18, 28, and 30](https://hexagonmath.org/2611.00626v1)**. Explicit formal duals for Bierbrauer-Edel packings proving formal isoduality. Cited four times on [Henry Cohn's stealth table](https://cohn.mit.edu/stealth) as of December 2026.
+- **[Strict unimodality in Lean 4](https://doi.org/10.5281/zenodo.24607138)**. A 5,570-line Lean 4 formalization of strict forms of the Chen-Kitaev-Zhang conjectures, with zero `sorry` placeholders. Independent human review of the Lean definitions is pending.
+- **[Pre-registered Gaia DR4 audit](https://doi.org/10.5281/zenodo.24745091)**. A blind analysis protocol archived 52 minutes before the European Space Agency release, paired with [Bitcoin and RFC 3161 receipts](https://doi.org/10.5281/zenodo.24746016). It includes a 21 of 21 Colab replication and seven refuted automated claims.
 
-- **[Research register](https://github.com/antoine-olivier/research)**. 115 entries in 40 rows on 5 December 2026, each with its status and its public source. Of 15 bounds accepted in [Brouwer's table of codes](https://aeb.win.tue.nl/codes/Andw.html), 3 still stand and 12 have been beaten.
-- **[Zeta zeros up to height 15](https://github.com/antoine-olivier/math-rh-up-to-15-lean)**. A proof checked by computer, written in Lean 4. It shows that the zeta function has no zero to the right of the critical line up to height 15.
-- **[Integer multiplication bounds](https://github.com/antoine-olivier/integer-mult-bounds)**. An independent replay of the checkers of four community proofs. It adds no new bound.
+## Verification tools and full research register
 
-## Other research
+- **[verify-receipts](https://github.com/antoine-olivier/verify-receipts)**. Dual Python and Node verifier plus a sorry-free Lean 4 model for signed cryptographic receipts. Tested on 80 vectors and 10,000 mutants.
+- **[zerofloat-bench](https://github.com/antoine-olivier/zerofloat-bench)**. An exact integer mathematics benchmark built without floating-point arithmetic.
+- **[Research register](https://github.com/antoine-olivier/research)**. One public CC BY 4.0 index of every result I worked on, including failed runs, errata, and superseded bounds. Three of 15 constant-weight code bounds still stand in [Brouwer's table](https://aeb.win.tue.nl/codes/Andw.html) as of December 2026.
 
-- **[Astronomy: Gaia DR4 community checks](https://github.com/discoveria-ai/gaia-dr4-community)**. Shared safeguards for results drawn from the fourth data release of the Gaia space telescope, hosted by DiscoverIA.
-- **[Herculaneum papyri: spiral fitting on one rented graphics card](https://github.com/antoine-olivier/herculaneum-spiral-fit-l4-recipe)**. A measured recipe to run the Vesuvius Challenge unrolling code after 29 minutes of setup. It includes a fix that makes one storage query about 3 times faster.
+## Open fixes in other people's projects
 
-## Tools for coding agents
-
-- **[agent-skills](https://github.com/antoine-olivier/agent-skills)**. Three packs of instructions for Claude Code: run research, keep sessions resumable, and check a claim before making it.
-
-## Fixes in other people's projects
-
-- [ScrollPrize/villa#2828](https://github.com/ScrollPrize/villa/pull/2828): faster object lookup in the Vesuvius Challenge store. Open.
-- [ipython/ipython-pygments-lexers#16](https://github.com/ipython/ipython-pygments-lexers/pull/16): security fixes for the build workflows. Open.
-- [Paureel/beyond-n-log-n#4](https://github.com/Paureel/beyond-n-log-n/pull/4): keeps the site's update notice correct behind a cache. Open.
+- [google-deepmind/alphaevolve_repository_of_problems#39](https://github.com/google-deepmind/alphaevolve_repository_of_problems/pull/39): five numerical soundness fixes across six verification notebooks. Open.
+- [ScrollPrize/villa#2828](https://github.com/ScrollPrize/villa/pull/2828): faster shard lookup in the Vesuvius Challenge object store. Open.
+- [Paureel/beyond-n-log-n#4](https://github.com/Paureel/beyond-n-log-n/pull/4): keeps the site update notice accurate behind a cache. Open.
 
 ## Also
 
-- **[AZERTY Global](https://azerty.global/)**: an open French keyboard layout for Windows, macOS and Linux, installed 3,530 times from the Microsoft Store between March and November 2026. [Source](https://github.com/AMCF-asso/azerty-global-app).
+- **[AZERTY Global](https://azerty.global/)**: an open French keyboard layout for Windows, macOS, and Linux, installed 3,530 times from the Microsoft Store. [Source](https://github.com/AMCF-asso/azerty-global-app).
 - Streaming and game tools live at [Rastats](https://github.com/Rastats).
 - Open to research roles and collaborations in AI safety: [antoineolivier@pm.me](mailto:antoineolivier@pm.me).
 
-[antoine-olivier.com](https://antoine-olivier.com/) · [How I work](https://github.com/antoine-olivier/antoine-olivier/blob/main/how-i-work.md) · [ORCID](https://orcid.org/0009-0009-9710-3682) · [X](https://x.com/_antoineolivier) · [LinkedIn](https://www.linkedin.com/in/antoine-olivier-ai)
+[antoine-olivier.com](https://antoine-olivier.com/) · [How I work](https://github.com/antoine-olivier/antoine-olivier/blob/main/how-i-work.md) · [ORCID 0009-0009-9710-3682](https://orcid.org/0009-0009-9710-3682) · [X](https://x.com/_antoineolivier) · [LinkedIn](https://www.linkedin.com/in/antoine-olivier-ai)
