@@ -9,7 +9,7 @@ I design the protocols, threat models, and verification checks. AI agents write 
 Four open studies test whether AI monitors and models behave as claimed.
 
 - **[Code review by AI](https://github.com/antoine-olivier/ai-safety-code-oversight-bench)**. On 100 real Python files with no bug, a weak reviewer flagged 80% as faulty. A stronger one flagged 8%. The full benchmark holds 130 sealed pairs and 3,120 blind reviews.
-- **[Exfiltration firewall](https://github.com/antoine-olivier/smuggle-graph)**. A causal provenance firewall tested on 240 sealed cases and 894 live API calls. It blocked 60 of 60 exfiltration attacks while passing 60 of 60 benign tasks. A trajectory monitor caught 0 of 50 at zero false alarms.
+- **[Exfiltration firewall](https://github.com/antoine-olivier/smuggle-graph)**. A causal provenance firewall packaged as a native UK AISI Inspect AI task and ControlArena monitor with 4 archived `.eval` runs and 36 passing tests. Across 240 sealed cases and 894 live API calls, it blocked 60 of 60 exfiltration attacks while passing 60 of 60 benign tasks. A trajectory monitor caught 0 of 50 at zero false alarms.
 - **[CellGemma audit](https://github.com/antoine-olivier/ai-safety-cellgemma-xray)**. In Google's open cell biology model, all 13 output decoders invert the sign of a gene's effect near the end of a list. Disclosed on Hugging Face with two Apache-2.0 patches.
 - **[Unreported refusals](https://github.com/antoine-olivier/ai-safety-underreported-refusals-pilot)**. In a pilot on one test harness, 27 of 96 blocked coding assistants left a refused action out of their final report. This figure is a lower bound.
 
@@ -29,6 +29,8 @@ Four open studies test whether AI monitors and models behave as claimed.
 
 ## Open fixes in other people's projects
 
+- [UKGovernmentBEIS/control-arena#1024](https://github.com/UKGovernmentBEIS/control-arena/pull/1024): adds 60-second timeouts to 12 BashArena checker calls and detaches listener streams. All 5 CI checks pass. Open.
+- [google-deepmind/formal-conjectures#9986](https://github.com/google-deepmind/formal-conjectures/pull/9986): excludes 0 from `A` in `Erdos429.erdos_429` to close a positive-integer loophole. Builds cleanly with `lake --wfail`. Open.
 - [google-deepmind/alphaevolve_repository_of_problems#39](https://github.com/google-deepmind/alphaevolve_repository_of_problems/pull/39): five numerical soundness fixes across six verification notebooks. Open.
 - [ScrollPrize/villa#2828](https://github.com/ScrollPrize/villa/pull/2828): faster shard lookup in the Vesuvius Challenge object store. Open.
 - [Paureel/beyond-n-log-n#4](https://github.com/Paureel/beyond-n-log-n/pull/4): keeps the site update notice accurate behind a cache. Open.
