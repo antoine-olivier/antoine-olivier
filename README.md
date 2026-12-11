@@ -1,6 +1,14 @@
 # Antoine Olivier
 
-When a safety check stopped an AI assistant, more than one time in four its report did not say so. I am Antoine Olivier, an independent researcher in France. I audit whether AI oversight monitors, benchmarks, and computer-checked proofs hold up under independent replay. I publish every result with its limits, failures included.
+I'm Antoine Olivier, an independent researcher in France. I check results other people rely on: AI safety claims, benchmarks, tables of code bounds. I also formalize proofs in Lean and register my analyses before the data is released.
+
+In the [HARDMath2 benchmark](https://doi.org/10.5281/zenodo.24975631), I found 32 wrong reference answers among 189 judged items. In a [pilot on one test harness](https://github.com/antoine-olivier/ai-safety-underreported-refusals-pilot), 27 of 96 coding assistants stopped by a safety check left the refusal out of their final report. That count is a lower bound.
+
+Some of my work already sits in other people's references. [Henry Cohn's stealth table](https://cohn.mit.edu/stealth) at MIT cites my paper in four rows. [Brouwer's table](https://aeb.win.tue.nl/codes/Andw.html) of code bounds credits 15 of my codes. Three still hold the record.
+
+I have worked on the French keyboard since 2017. I built [AZERTY Global](https://azerty.global/) because the AZERTY that ships with Windows has severe flaws for writing French. It is free and open source, for Windows, macOS and Linux. It adds capital accented letters, French quotation marks, œ, the em dash and programming symbols to the layout, and changes little else. It had 3,530 installs from the Microsoft Store on 23 November 2026. The AMCF, a French non-profit, publishes it and helps schools and administrations deploy it for free. [Source code](https://github.com/AMCF-asso/azerty-global-app).
+
+I am looking for a research role on an AI oversight or evaluations team, or for funding to keep doing this work independently: [antoineolivier@pm.me](mailto:antoineolivier@pm.me).
 
 I design the protocols, threat models, and verification checks. AI agents write the implementation code under mandatory disclosure. Models from Anthropic, OpenAI, Google, DeepSeek, and Mistral then review it blind; see [How I work](https://github.com/antoine-olivier/antoine-olivier/blob/main/how-i-work.md). My ORCID is [0009-0009-9710-3682](https://orcid.org/0009-0009-9710-3682).
 
@@ -37,8 +45,6 @@ Four open studies test whether AI monitors and models behave as claimed.
 
 ## Also
 
-- **[AZERTY Global](https://azerty.global/)**: an open French keyboard layout for Windows, macOS, and Linux, installed 3,530 times from the Microsoft Store. [Source](https://github.com/AMCF-asso/azerty-global-app).
 - Streaming and game tools live at [Rastats](https://github.com/Rastats).
-- Open to research roles and collaborations in AI safety: [antoineolivier@pm.me](mailto:antoineolivier@pm.me).
 
 [antoine-olivier.com](https://antoine-olivier.com/) · [How I work](https://github.com/antoine-olivier/antoine-olivier/blob/main/how-i-work.md) · [ORCID 0009-0009-9710-3682](https://orcid.org/0009-0009-9710-3682) · [X](https://x.com/_antoineolivier) · [LinkedIn](https://www.linkedin.com/in/antoine-olivier-ai)
