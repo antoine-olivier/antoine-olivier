@@ -1,12 +1,10 @@
 # Antoine Olivier
 
-I'm Antoine Olivier, an independent researcher in France. I check results other people rely on: AI safety claims, benchmarks, tables of code bounds. I also formalize proofs in Lean and register my analyses before the data is released.
+I'm Antoine Olivier, an independent researcher from France. I do my own research, first on the twin prime conjecture, where I formalize conditional reductions in Lean. I also check results other people rely on: AI safety claims, benchmarks, tables of code bounds. I register my analyses before the data is released.
 
 In the [HARDMath2 benchmark](https://doi.org/10.5281/zenodo.24975631), I found 32 wrong reference answers among 189 judged items. In a [pilot on one test harness](https://github.com/antoine-olivier/ai-safety-underreported-refusals-pilot), 27 of 96 coding assistants stopped by a safety check left the refusal out of their final report. That count is a lower bound.
 
 Some of my work already sits in other people's references. [Henry Cohn's stealth table](https://cohn.mit.edu/stealth) at MIT cites my paper in four rows. [Brouwer's table](https://aeb.win.tue.nl/codes/Andw.html) of code bounds credits 15 of my codes. Three still hold the record.
-
-I have worked on the French keyboard since 2017. I built [AZERTY Global](https://azerty.global/) because the AZERTY that ships with Windows has severe flaws for writing French. It is free and open source, for Windows, macOS and Linux. It adds capital accented letters, French quotation marks, œ, the em dash and programming symbols to the layout, and changes little else. It had 3,530 installs from the Microsoft Store on 23 November 2026. The AMCF, a French non-profit, publishes it and helps schools and administrations deploy it for free. [Source code](https://github.com/AMCF-asso/azerty-global-app).
 
 I am looking for a research role on an AI oversight or evaluations team, or for funding to keep doing this work independently: [antoineolivier@pm.me](mailto:antoineolivier@pm.me).
 
@@ -29,19 +27,23 @@ Four open studies test whether AI monitors and models behave as claimed.
 - **[Strict unimodality in Lean 4](https://doi.org/10.5281/zenodo.24607138)**. A 5,570-line Lean 4 formalization of strict forms of the Chen-Kitaev-Zhang conjectures, with zero `sorry` placeholders. Independent human review of the Lean definitions is pending.
 - **[Pre-registered Gaia DR4 audit](https://doi.org/10.5281/zenodo.24745091)**. A blind analysis protocol archived 52 minutes before the European Space Agency release, paired with [Bitcoin and RFC 3161 receipts](https://doi.org/10.5281/zenodo.24746016). It includes a 21 of 21 Colab replication and seven refuted automated claims.
 
+## Twin primes in Lean 4
+
+**[twin-primes](https://github.com/antoine-olivier/twin-primes)** is a Lean 4 and Mathlib formalization of conditional steps toward the twin prime conjecture. It does not prove the conjecture. Each theorem reduces it to a stated analytic hypothesis, or proves what a given sieve weight can and cannot reach.
+
+- **Size.** 23 modules and 8,754 lines. A text scan finds no `sorry` placeholder and no custom axiom in any of them.
+- **Content.** Reductions built on published bounds, such as Lichtman's and Pascadi's. Rigidity results that rule out whole families of weights. Bounded-gap reductions for prime tuples, some conditional on Chowla-type hypotheses.
+- **Status.** Public since 11 December 2026. Independent human review of the Lean statements is pending.
+
 ## Verification tools and full research register
 
 - **[verify-receipts](https://github.com/antoine-olivier/verify-receipts)**. Dual Python and Node verifier plus a sorry-free Lean 4 model for signed cryptographic receipts. Tested on 80 vectors and 10,000 mutants.
 - **[zerofloat-bench](https://github.com/antoine-olivier/zerofloat-bench)**. An exact integer mathematics benchmark built without floating-point arithmetic.
 - **[Research register](https://github.com/antoine-olivier/research)**. One public CC BY 4.0 index of every result I worked on, including failed runs, errata, and superseded bounds. Three of 15 constant-weight code bounds still stand in [Brouwer's table](https://aeb.win.tue.nl/codes/Andw.html) as of December 2026.
 
-## Open fixes in other people's projects
+## AZERTY Global
 
-- [UKGovernmentBEIS/control-arena#1024](https://github.com/UKGovernmentBEIS/control-arena/pull/1024): adds 60-second timeouts to 12 BashArena checker calls and detaches listener streams. All 5 CI checks pass. Open.
-- [google-deepmind/formal-conjectures#9986](https://github.com/google-deepmind/formal-conjectures/pull/9986): excludes 0 from `A` in `Erdos429.erdos_429` to close a positive-integer loophole. Builds cleanly with `lake --wfail`. Open.
-- [google-deepmind/alphaevolve_repository_of_problems#39](https://github.com/google-deepmind/alphaevolve_repository_of_problems/pull/39): five numerical soundness fixes across six verification notebooks. Open.
-- [ScrollPrize/villa#2828](https://github.com/ScrollPrize/villa/pull/2828): faster shard lookup in the Vesuvius Challenge object store. Open.
-- [Paureel/beyond-n-log-n#4](https://github.com/Paureel/beyond-n-log-n/pull/4): keeps the site update notice accurate behind a cache. Open.
+I have worked on the French keyboard since 2017. I built [AZERTY Global](https://azerty.global/) because the AZERTY that ships with Windows has severe flaws for writing French and other languages. AZERTY Global is free and open source, for Windows, macOS and Linux. It adds what French lacks: capital accented letters, French quotation marks, œ and the em dash. It moves the programming symbols and fixes aberrations of the traditional AZERTY. It also covers Spanish, Italian, Portuguese and 152 African languages in the Latin alphabet, such as Wolof, Bambara and Lingala. It had 3,530 installs from the Microsoft Store on 23 November 2026. The AMCF, a French non-profit, publishes it and helps schools and administrations deploy it for free. [Source code](https://github.com/AMCF-asso/azerty-global-app).
 
 ## Also
 
