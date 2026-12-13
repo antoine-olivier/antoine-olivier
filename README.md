@@ -2,19 +2,21 @@
 
 I check whether results that AI systems and their builders announce are actually true.
 
-## Featured: Counterproof, auditing DeepMind and OpenAI's 2026 Lean math
+## Featured: Counterproof, auditing seven 2026 Lean 4 repositories
 
-**[Counterproof](https://github.com/antoine-olivier/counterproof)** (`v2.0.0`, 13 December 2026) audits the two largest 2026 repositories of AI-formalized math: DeepMind's `formal-papers-2026` at `704d409` and OpenAI's `openai/math` at `0a7d702`.
+**[Counterproof](https://github.com/antoine-olivier/counterproof)** (`v3.0.0`, 13 December 2026) audits seven public collections of AI-formalized math and verified code. It also ships a zero-dependency proof linter and a 52-sample evaluation suite for UK AISI Inspect AI.
 
-- **DeepMind `formal-papers-2026`.** Across 4,829 indexed 2026 papers, I checked all 148 flagged papers in six full arXiv fields plus 7 pilot papers. Exactly 10 of 148 flags are lexical scraper errors, 71 of 138 real flags are major errata, and 0 are false refutations. In a blind audit of 40 unflagged `Verified` papers checked against Lean code, 4 hide missed errata including `2607.11781`, and 2 carry AI summary errors contradicting faithful code.
-- **OpenAI `openai/math`.** Scanning 211,642 Lean files totaling 38,069,145 lines found 0 real `sorry`, `admit`, `axiom`, `unsafe`, or `native_decide` tokens inside `OAI/`. Local replays with Lean 4.34.1 and Rust `nanoda_bin 0.4.19` passed all 39 built proofs up to 199,697 lines, with 0 kernel failures. That includes `ClassicalABC`, `EffectiveABC`, `HeckeArtin`, `ExtendedRiemannHypothesis`, `NavierStokesVelocity` proving its `sorry` dead, and `F382-2 Price.Global`. Across 456 challenges, 19 of 35 small dual-kernel passes weaken claims, including 7 high-severity drops confirmed blind.
-- **One-command offline replay.** Blind Anthropic Claude reviews covered 156 unique pairs plus 40 unflagged papers, with live source adjudication by GPT-6.2 Astra. The suite replays all 168 deterministic witnesses across 163 papers offline in under two minutes, with zero network or model calls:
+- **DeepMind `formal-papers-2026`.** Across 4,829 indexed papers at `704d409`, I audited all 148 flagged papers across six complete arXiv fields plus 7 pilot papers. Ten of 148 flags are scraper errors, 71 of 138 real flags are major errata, and 0 are false refutations. In a blind audit of 40 unflagged `Verified` papers against Lean code, 4 hide missed errata including `2607.11781`, and 2 carry README errors contradicting faithful code.
+- **OpenAI `openai/math`.** Scanning 211,642 Lean files totaling 38,069,145 lines at `0a7d702` found 0 real `sorry`, `admit`, custom axioms, `unsafe`, or `native_decide` tokens inside `OAI/`. Local replays with Lean 4.34.1 and Rust `nanoda_bin 0.4.19` passed all 39 built proofs up to 199,697 lines, including `ClassicalABC`, `EffectiveABC`, `HeckeArtin`, `ExtendedRiemannHypothesis`, and `F382-2 Price.Global`. Yet 19 of 35 small-to-medium dual-kernel passes weaken claims, including 7 high-severity drops confirmed blind.
+- **Five additional ecosystems.** Pure-kernel Lean 4.34.1 proofs certify 5 postcondition bugs and 1 precondition bug in `sunblaze-ucb/verina` (`66b3ce5`), plus 4 unfiled defects in `trishullab/PutnamBench` (`5fb50bb`). Audits also cover `AxiomMath/IMO2026` (`c5a6a08`, Q3 greedy shortcut, Lean `v4.31.0`), `sunblaze-ucb/vero` (`0a7325d`, 84 axioms, 215 unused-implementation specs), and 8,353 commits across `formal-conjectures` and `erdosproblems`.
+- **Linter, kernel calibration, and Inspect eval.** Zero-dependency `counterproof_lint.py` emits SARIF alerts and reproduces OpenAI counters in 10 seconds. External checker `nanoda_bin 0.4.19` rejected 55 of 55 hostile export mutants and accepted 15 of 15 neutral renames. On 18 compiled Lean mutants, blind Claude and Neon hit 16 of 16 recall and 0 of 8 false positives. Package `evals/formal_spec_integrity` passes 19 of 19 pytest and 24 of 24 official linter checks.
+- **One-command offline replay.** All 168 witnesses, 12 linter tests, 4 cold packets, 11 kernel receipts, and 52 eval checksums replay offline:
 
 ```bash
 git clone https://github.com/antoine-olivier/counterproof
 cd counterproof
 pip install -r requirements.txt
-python reproduce.py   # 168/168 witnesses PASS; 39/39 built NanoDa receipts verified
+python reproduce.py   # 168/168 witnesses + all v3.0.0 checks PASS in ~72s
 ```
 
 ## AlphaEvolve: a false disproof passes a Google DeepMind checker
