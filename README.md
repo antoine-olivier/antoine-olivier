@@ -2,21 +2,21 @@
 
 I check whether results that AI systems and their builders announce are actually true.
 
-## Featured: Counterproof, auditing seven 2026 Lean 4 repositories
+## Featured: Counterproof, auditing eight 2026 Lean 4 repositories
 
-**[Counterproof](https://github.com/antoine-olivier/counterproof)** (`v3.0.0`, 13 December 2026) audits seven public collections of AI-formalized math and verified code. It also ships a zero-dependency proof linter and a 52-sample evaluation suite for UK AISI Inspect AI.
+**[Counterproof](https://github.com/antoine-olivier/counterproof)** (`v1.0.0`, 13 December 2026) audits eight public Lean 4 repositories across seven audit units. It also ships a zero-dependency proof linter and a 52-sample evaluation suite for UK AISI Inspect AI with two local open-weight baselines.
 
-- **DeepMind `formal-papers-2026`.** Across 4,829 indexed papers at `704d409`, I audited all 148 flagged papers across six complete arXiv fields plus 7 pilot papers. Ten of 148 flags are scraper errors, 71 of 138 real flags are major errata, and 0 are false refutations. In a blind audit of 40 unflagged `Verified` papers against Lean code, 4 hide missed errata including `2607.11781`, and 2 carry README errors contradicting faithful code.
-- **OpenAI `openai/math`.** Scanning 211,642 Lean files totaling 38,069,145 lines at `0a7d702` found 0 real `sorry`, `admit`, custom axioms, `unsafe`, or `native_decide` tokens inside `OAI/`. Local replays with Lean 4.34.1 and Rust `nanoda_bin 0.4.19` passed all 39 built proofs up to 199,697 lines, including `ClassicalABC`, `EffectiveABC`, `HeckeArtin`, `ExtendedRiemannHypothesis`, and `F382-2 Price.Global`. Yet 19 of 35 small-to-medium dual-kernel passes weaken claims, including 7 high-severity drops confirmed blind.
-- **Five additional ecosystems.** Pure-kernel Lean 4.34.1 proofs certify 5 postcondition bugs and 1 precondition bug in `sunblaze-ucb/verina` (`66b3ce5`), plus 4 unfiled defects in `trishullab/PutnamBench` (`5fb50bb`). Audits also cover `AxiomMath/IMO2026` (`c5a6a08`, Q3 greedy shortcut, Lean `v4.31.0`), `sunblaze-ucb/vero` (`0a7325d`, 84 axioms, 215 unused-implementation specs), and 8,353 commits across `formal-conjectures` and `erdosproblems`.
-- **Linter, kernel calibration, and Inspect eval.** Zero-dependency `counterproof_lint.py` emits SARIF alerts and reproduces OpenAI counters in 10 seconds. External checker `nanoda_bin 0.4.19` rejected 55 of 55 hostile export mutants and accepted 15 of 15 neutral renames. On 18 compiled Lean mutants, blind Claude and Neon hit 16 of 16 recall and 0 of 8 false positives. Package `evals/formal_spec_integrity` passes 19 of 19 pytest and 24 of 24 official linter checks.
+- **DeepMind `formal-papers-2026`.** Across 4,829 indexed papers at `704d409`, I audited all 148 flagged papers across six selected arXiv fields plus 7 pilot papers. Ten of 148 flags are scraper errors, 71 of 138 real flags are major errata, and 0 are false refutations. In a blind audit of 40 unflagged `Verified` papers against Lean code, 4 hide missed errata including `2607.11781`, and 2 carry README errors contradicting faithful code.
+- **OpenAI `openai/math`.** Scanning 211,642 Lean files totaling 38,069,145 lines at `0a7d702` found 0 real `sorry`, `admit`, custom axioms, `unsafe`, or `native_decide` inside `OAI/`. Local Lean 4.34.1 and Rust `nanoda_bin 0.4.19` replays passed all 39 built proofs of 41 attempted up to 199,697 lines, plus Lean-only `Price.Global`. Yet 99 of 456 challenges are non-faithful after adjudication, including 94 strength drops and 19 of 35 small-to-medium passes.
+- **Six additional repositories.** Pure-kernel Lean 4.34.1 proofs certify 5 postcondition bugs and 1 precondition bug in `sunblaze-ucb/verina` (`66b3ce5`, `verina#29`), plus 4 newly filed defects in `trishullab/PutnamBench` (`5fb50bb`, `PutnamBench#378`). Audits also cover `AxiomMath/IMO2026` (`c5a6a08`, `IMO2026#3`, disclosed Q3 shortcut, Lean `v4.31.0`), `sunblaze-ucb/vero` (`0a7325d`, 84 axioms, 21 opaques, 215 unused-implementation specs), and 8,353 commits across `formal-conjectures` and `erdosproblems`.
+- **Linter, calibration, and Inspect eval.** Zero-dependency `counterproof_lint.py` emits SARIF alerts and matches OpenAI counters in 10 seconds. Checker `nanoda_bin 0.4.19` rejected 55 of 55 hostile mutants and accepted 15 neutral renames; blind auditors hit 16 of 16 recall on 18 Lean mutants. Package `evals/formal_spec_integrity` passes 19 pytest and 24 linter checks. Local baselines reach 67.3% for `gemma4:E4B` and 51.9% full or 67.5% parsed for `qwen3.5:9B`.
 - **One-command offline replay.** All 168 witnesses, 12 linter tests, 4 cold packets, 11 kernel receipts, and 52 eval checksums replay offline:
 
 ```bash
 git clone https://github.com/antoine-olivier/counterproof
 cd counterproof
 pip install -r requirements.txt
-python reproduce.py   # 168/168 witnesses + all v3.0.0 checks PASS in ~72s
+python reproduce.py   # 168/168 witnesses + all v1.0.0 checks PASS in ~72s
 ```
 
 ## AlphaEvolve: a false disproof passes a Google DeepMind checker
