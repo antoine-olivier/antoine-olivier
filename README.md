@@ -2,7 +2,22 @@
 
 I check whether results that AI systems and their builders announce are actually true.
 
-## Featured: a false disproof passes a Google DeepMind checker
+## Featured: Counterproof, auditing DeepMind and OpenAI's 2026 Lean math
+
+**[Counterproof](https://github.com/antoine-olivier/counterproof)** (`v2.0.0`, 13 December 2026) audits the two largest 2026 repositories of AI-formalized math: DeepMind's `formal-papers-2026` at `704d409` and OpenAI's `openai/math` at `0a7d702`.
+
+- **DeepMind `formal-papers-2026`.** Across 4,829 indexed 2026 papers, I checked all 148 flagged papers in six full arXiv fields plus 7 pilot papers. Exactly 10 of 148 flags are lexical scraper errors, 71 of 138 real flags are major errata, and 0 are false refutations. In a blind audit of 40 unflagged `Verified` papers checked against Lean code, 4 hide missed errata including `2607.11781`, and 2 carry AI summary errors contradicting faithful code.
+- **OpenAI `openai/math`.** Scanning 211,642 Lean files totaling 38,069,145 lines found 0 real `sorry`, `admit`, `axiom`, `unsafe`, or `native_decide` tokens inside `OAI/`. Local replays with Lean 4.34.1 and Rust `nanoda_bin 0.4.19` passed all 39 built proofs up to 199,697 lines, with 0 kernel failures. That includes `ClassicalABC`, `EffectiveABC`, `HeckeArtin`, `ExtendedRiemannHypothesis`, `NavierStokesVelocity` proving its `sorry` dead, and `F382-2 Price.Global`. Across 456 challenges, 19 of 35 small dual-kernel passes weaken claims, including 7 high-severity drops confirmed blind.
+- **One-command offline replay.** Blind Anthropic Claude reviews covered 156 unique pairs plus 40 unflagged papers, with live source adjudication by GPT-6.2 Astra. The suite replays all 168 deterministic witnesses across 163 papers offline in under two minutes, with zero network or model calls:
+
+```bash
+git clone https://github.com/antoine-olivier/counterproof
+cd counterproof
+pip install -r requirements.txt
+python reproduce.py   # 168/168 witnesses PASS; 39/39 built NanoDa receipts verified
+```
+
+## AlphaEvolve: a false disproof passes a Google DeepMind checker
 
 AlphaEvolve is a Google DeepMind system that searches for new mathematical results. Each problem in [its public repository](https://github.com/google-deepmind/alphaevolve_repository_of_problems) comes with a checker that scores a candidate answer. When a checker gives a high score to a wrong answer, a search system can report a discovery that is false.
 
