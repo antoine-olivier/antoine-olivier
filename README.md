@@ -72,7 +72,7 @@ Four open studies test whether AI monitors and models behave as claimed.
 
 ## Recent benchmarks and preprints (December 2026)
 
-- **Symplectic $\mathrm{Sp}_6$ monodromy and cubic Kloosterman correlations (`v1.0`, 15 pp.).** Unconditional proof for primes $p \ge 5$ with $E(p) \ll p^4$ and offline verification scripts (`5/5` checks in `< 0.1 s`); Zenodo deposit staged (`10.5281/zenodo.25230514`).
+- **[Symplectic $\mathrm{Sp}_6$ monodromy and cubic Kloosterman correlations (`v1.0`, 15 pp.)](https://doi.org/10.5281/zenodo.25230514).** Unconditional proof for primes $p \ge 5$ with $E(p) \ll p^4$ and offline verification scripts (`5/5` checks in `< 0.1 s`), archived on Zenodo.
 - **[Conditional bounded prime-triple record ($H_2 \le 19{,}156 / 19{,}136$ under Hypothesis H, `v1.0`)](https://doi.org/10.5281/zenodo.25161123).** Certified with 200-bit Arb ball arithmetic and archived on Zenodo.
 - **[Antigravity v2.40 field report (191 sessions)](https://github.com/antoine-olivier/antigravity-field-report-2026).** Forensic audit of 2,004 turns and 161 subagents with an offline context-compression prototype (`-61.3%` uncached tokens, `-47.7%` browser DOM tokens, `13/13` pytest passing).
 - **Kaggle Enveda CASMI 2026.** Offline, zero-NIST mass-spectra molecule identification pipeline (`38/38` tests passing, leak-free 5-fold CV).
