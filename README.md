@@ -4,7 +4,7 @@ I check whether results that AI systems and their builders announce are actually
 
 ## Featured: Counterproof, auditing eight 2026 Lean 4 repositories
 
-**[Counterproof](https://github.com/antoine-olivier/counterproof)** (`v1.0.0`, [Zenodo preprint](https://doi.org/10.5281/zenodo.25158694), 13 December 2026) audits eight public Lean 4 repositories across seven audit units. It also ships a zero-dependency proof linter and a 52-sample evaluation suite for UK AISI Inspect AI with two local open-weight baselines.
+**[Counterproof](https://github.com/antoine-olivier/counterproof)** (`v2.0.0`, [Zenodo preprint](https://doi.org/10.5281/zenodo.25158694), 13 December 2026) audits eight public Lean 4 repositories across seven audit units. It also ships a zero-dependency proof linter and a 52-sample evaluation suite for UK AISI Inspect AI with two local open-weight baselines.
 
 - **DeepMind `formal-papers-2026`.** Across 4,829 indexed papers at `704d409`, I audited all 148 flagged papers across six selected arXiv fields plus 7 pilot papers. Ten of 148 flags are scraper errors, 71 of 138 real flags are major errata, and 0 are false refutations. In a blind audit of 40 unflagged `Verified` papers against Lean code, 4 hide missed errata including `2607.11781`, and 2 carry README errors contradicting faithful code.
 - **OpenAI `openai/math`.** Scanning 211,642 Lean files totaling 38,069,145 lines at `0a7d702` found 0 real `sorry`, `admit`, custom axioms, `unsafe`, or `native_decide` inside `OAI/`. Local Lean 4.34.1 and Rust `nanoda_bin 0.4.19` replays passed all 39 built proofs of 41 attempted up to 199,697 lines, plus Lean-only `Price.Global`. Yet 99 of 456 challenges are non-faithful after adjudication, including 94 strength drops and 19 of 35 small-to-medium passes.
@@ -66,9 +66,16 @@ Four open studies test whether AI monitors and models behave as claimed.
 
 **[twin-primes](https://github.com/antoine-olivier/twin-primes)** is a Lean 4 and Mathlib formalization of conditional steps toward the twin prime conjecture. It does not prove the conjecture. Each theorem reduces it to a stated analytic hypothesis, or proves what a given sieve weight can and cannot reach.
 
-- **Size.** 23 modules and 8,754 lines. A text scan finds no `sorry` placeholder and no custom axiom in any of them.
+- **Size.** 38 modules and 9,142 lines (updated 15 December 2026). All modules compile with zero `sorry` placeholders and 259 of 259 standard axiom checks (`propext`, `Classical.choice`, `Quot.sound`).
 - **Content.** Reductions built on published bounds, such as Lichtman's and Pascadi's. Rigidity results that rule out whole families of weights. Bounded-gap reductions for prime tuples, some conditional on Chowla-type hypotheses.
 - **Status.** Public since 11 December 2026. Independent human review of the Lean statements is pending.
+
+## Recent benchmarks and preprints (December 2026)
+
+- **Symplectic $\mathrm{Sp}_6$ monodromy and cubic Kloosterman correlations (`v1.0`, 15 pp.).** Unconditional proof for primes $p \ge 5$ with $E(p) \ll p^4$ and offline verification scripts (`5/5` checks in `< 0.1 s`); Zenodo and arXiv deposit queued.
+- **Conditional bounded prime-triple record ($H_2 \le 19{,}156 / 19{,}136$ under Hypothesis H, `v1.0`).** Certified with 200-bit Arb ball arithmetic; Zenodo and arXiv deposit queued.
+- **Kaggle Enveda CASMI 2026.** Offline, zero-NIST mass-spectra molecule identification pipeline (`38/38` tests passing, leak-free 5-fold CV).
+- **Single-view JEPA world models.** 259 ablation sweeps run on a single consumer GPU across real browser and robotics benchmarks, ahead of an upcoming double-blind submission.
 
 ## Verification tools and full research register
 
